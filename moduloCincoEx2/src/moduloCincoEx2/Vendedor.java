@@ -1,0 +1,28 @@
+package moduloCincoEx2;
+
+public class Vendedor extends Empregado {
+
+	private float percentualComissao;
+
+	public Vendedor(String nome, float salario, float percentualComissao) {
+		super(nome, salario);
+		this.percentualComissao = percentualComissao;
+	}
+
+	public float getPercentualComissao() {
+		return percentualComissao;
+	}
+
+	public void setPercentualComissao(float percentualComissao) {
+		this.percentualComissao = percentualComissao;
+	}
+
+	public float calcularSalario() {
+		return salario + (salario * percentualComissao);
+	}
+
+	public String toString() {
+		return "Vendedor: " + getNome() + " | Salário base: R$ " + salario + " | Comissão: "
+				+ (percentualComissao * 100) + "%" + " | Salário com comissão: R$ " + calcularSalario();
+	}
+}
